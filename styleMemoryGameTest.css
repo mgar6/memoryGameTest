@@ -1,0 +1,13 @@
+.cardContainer
+{
+	
+}
+.card
+{
+	width: 150px;
+}
+.gameboard
+{
+	display: flex;
+	flex-wrap: wrap;
+}
