@@ -6,7 +6,7 @@
 {
 	width: 150px;
 }
-.gameboard
+#gameboard
 {
 	display: flex;
 	flex-wrap: wrap;
