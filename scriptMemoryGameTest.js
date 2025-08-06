@@ -2,11 +2,21 @@ var faceDownURL = "https://img.geocaching.com/cache/bf4e6430-8665-4dd5-8a51-2be3
 
 window.onload = function() // it is triggered when the content document is displayed
 {
-	allCards = document.getElementsByClassName("card");
-	for (let index = 0; index < allCards.length; index++)
+	var gameboard = document.getElementById("gameboard");	
+	for (let index = 0; index < amountOfCards; index ++)
 	{
-		allCards[index].src = faceDownURL;
-	} 
+		var newDiv = document.createElement("div");
+		newDiv.className = "cardContainer";
+		gameboard.appendChild(newDiv);
+		var newFigure = document.createElement("figure");
+		newDiv.appendChild(newFigure);
+		var newImg = document.createElement("img");
+		newFigure.appendChild(newImg);
+		newImg.className = "card";
+		newImg.id = "card".concat(index.toString());
+		newImg.src = faceDownURL;
+		newImg.setAttribute("onclick", "flipCard(this)");
+	}
 }
 
 class Card 
@@ -29,6 +39,8 @@ var cardsFlipped = 0;
 
 var cardDeck1 = [card1, card2, card3];
 var cardDeck2 = [card4, card5, card6];
+
+var amountOfCards = cardDeck1.length * 2;
 
 var arrangedCardSet = shuffle(cardDeck1.concat(cardDeck2));
  
@@ -55,12 +67,7 @@ function flipCard(element)
 {	
 	if (cardsFlipped < 2 && !cardsMatched.includes(element.id)) // verifica que no hayan más de 2 cartas flipped y que la  nueva carta seleccionada no esté flipped previamente
 	{
-		//DEBERIA HACER FUNCIÓN FLIPFACEUP()
-		var cardIndex = parseInt(element.id.substr(4)); // elimina "card" del id y lo convierte en int
-		element.src = arrangedCardSet[cardIndex].faceup; // cambia la imagen de la carta en el mismo orden del array barajeado 
-		cardsFlipped++;
-		cardsMatched.push(element.id); //adds the id to the end of the array
-			
+		flipFaceUp(element);
 		if (cardsFlipped == 2)
 		{
 			if (isMatch(cardsMatched[cardsMatched.length-1], cardsMatched[cardsMatched.length-2])) // en javascript no se puede buscar el último elemento de un array con index -1
@@ -75,8 +82,8 @@ function flipCard(element)
 			{
 				setTimeout(function()
 				{
-					unflipCard(cardsMatched.pop());
-					unflipCard(cardsMatched.pop()); 
+					flipFaceDown(cardsMatched.pop());
+					flipFaceDown(cardsMatched.pop()); 
 					cardsFlipped = 0;				
 				}, 1000)
 				
@@ -92,11 +99,16 @@ function isMatch(cardId1, cardId2)
 	return arrangedCardSet[indexCard1].cardMatchId == arrangedCardSet[indexCard2].cardMatchId;
 }
 
-function unflipCard(id)
+function flipFaceUp(element)
+{
+		var cardIndex = parseInt(element.id.substr(4)); // elimina "card" del id y lo convierte en int
+		element.src = arrangedCardSet[cardIndex].faceup; // cambia la imagen de la carta en el mismo orden del array barajeado 
+		cardsFlipped++;
+		cardsMatched.push(element.id); //adds the id to the end of the array
+}
+
+function flipFaceDown(id)
 {
 	var card = document.getElementById(id);
 	card.src = faceDownURL; 
 }
-
-
-
